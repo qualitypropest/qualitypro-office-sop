@@ -1732,9 +1732,6 @@ function planPriceUpdate(){
   var h = '<div class="result-box">'
     + '<p class="ref-line" style="margin:0 0 6px">' + plan.name + ' &middot; ' + freqName + ' service &mdash; ' + sqft.toLocaleString('en-US') + ' sq ft &rarr; ' + ppTierLabel(tier) + ' tier</p>'
     + '<div class="price-big">' + money(price) + '<span style="font-size:22px">/month</span></div>'
-    + '<p style="margin:8px 0 0">' + money(base) + ' base (1,000\u20131,999 sq ft)'
-    + (tier > 0 ? ' + ' + money(step) + ' &times; ' + tier + ' additional 1,000 sq ft tier' + (tier === 1 ? '' : 's') : ' \u2014 base tier, no size add-on')
-    + ' = <b>' + money(price) + ' per month</b></p>'
     + (sqft < 1000 ? '<p style="margin:8px 0 0">Homes under 1,000 sq ft price at the 1,000\u20131,999 sq ft tier.</p>' : '')
     + (tier > 8 ? '<p style="margin:8px 0 0">Above the printed 9,000\u20139,999 sq ft row \u2014 the \u00a78.1 step (+' + money(step) + ' per additional 1,000 sq ft) has been applied.</p>' : '')
     + '<p style="margin:8px 0 0">' + (freq === 'monthly'
