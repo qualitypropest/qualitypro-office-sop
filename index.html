@@ -378,6 +378,35 @@
   .copy-actions{display:flex;gap:8px;flex-wrap:wrap}
   .copy-actions .big-btn{flex:1 1 190px;width:auto}
   .copy-status{margin:8px 0 0;min-height:1.4em;font-weight:600;color:var(--ok);font-size:14.5px}
+
+  /* ---------- training ---------- */
+  .tile .num svg{width:38px;height:38px}
+  .acct-bar{display:flex;align-items:center;justify-content:space-between;gap:12px;background:var(--surface);
+    border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:14px 16px;margin-bottom:16px}
+  .acct-bar .acct-t{min-width:0}
+  .acct-bar .acct-t b{display:block;font-size:16.5px;line-height:1.3}
+  .acct-bar .acct-t span{display:block;font-size:13.8px;color:var(--ink-2);margin-top:2px;line-height:1.4}
+  .acct-bar .acct-btn{width:auto;padding:12px 22px;flex:none}
+  .sec-row .row-sub{display:block;font-weight:400;font-size:13.5px;color:var(--ink-3);margin-top:2px}
+  .sec-row .row-sub.done-sub{color:var(--ok);font-weight:600}
+  .sec-row .row-sub svg{width:13px;height:13px;vertical-align:-2px}
+  .due-line{font-weight:700;color:var(--red);margin:0 0 14px}
+  .vid-wrap{position:relative;padding-top:56.25%;border-radius:12px;overflow:hidden;border:1px solid var(--line);background:#000;margin:0 0 8px}
+  .vid-wrap iframe{position:absolute;top:0;left:0;width:100%;height:100%;border:0}
+  .vid-line{margin:0 0 14px;font-size:14.5px}
+  .quiz-q{border-top:1px solid var(--line);padding:14px 0 6px}
+  .quiz-q .qq-t{font-weight:600;margin:0 0 10px}
+  .quiz-q .opt-btn{margin-bottom:8px}
+  .submit-zone{border-top:1px solid var(--line);padding-top:16px;margin-top:6px}
+  .submit-zone p{margin:0 0 10px}
+  .si-err{color:var(--red);font-weight:600;min-height:1.3em;margin:0 0 8px}
+  .si-err:empty{min-height:0;margin:0}
+  .si-toggle{display:block;background:none;border:0;color:var(--red);font-weight:600;font-size:15px;padding:10px 0 2px;margin:0 auto}
+  .done-note{display:flex;gap:9px;align-items:flex-start;background:#e6f4ea;border:1px solid var(--ok);color:#14532a;
+    border-radius:12px;padding:11px 14px;margin:14px 0 0;font-size:15px}
+  @media (prefers-color-scheme: dark){ .done-note{background:#1e3325;color:#a7dfb8} }
+  .done-note svg{width:18px;height:18px;flex:none;margin-top:2px}
+  #si-pin,#si-pin2{letter-spacing:.35em;font-size:22px}
 </style>
 </head>
 <body>
@@ -479,6 +508,29 @@
     <p class="page-sub" id="tool-sub"></p>
     <div id="tool-body"></div>
   </section>
+
+  <!-- TRAINING LIST -->
+  <section class="view" id="view-training">
+    <button class="crumb" data-nav="home" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>All chapters</button>
+    <h2 class="page-h">Training</h2>
+    <p class="page-sub">The year&rsquo;s required trainings. Each one has a short video, a written explanation, and questions to answer and submit.</p>
+    <div id="train-account"></div>
+    <div class="sec-list" id="train-list"></div>
+  </section>
+
+  <!-- TRAINING LESSON -->
+  <section class="view" id="view-lesson">
+    <button class="crumb" id="lesson-crumb" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>Training</button>
+    <div id="lesson-body"></div>
+  </section>
+
+  <!-- TRAINING SIGN IN -->
+  <section class="view" id="view-signin">
+    <button class="crumb" id="signin-crumb" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>Back</button>
+    <h2 class="page-h">Training Sign In</h2>
+    <p class="page-sub" id="signin-sub"></p>
+    <div id="signin-body"></div>
+  </section>
 </main>
 
 <footer class="site">
@@ -505,7 +557,8 @@ var ICONS = {
   calc:'<rect x="4" y="2" width="16" height="20" rx="2"/><path d="M8 6h8"/><path d="M16 14v4"/><path d="M16 10h.01"/><path d="M12 10h.01"/><path d="M8 10h.01"/><path d="M12 14h.01"/><path d="M8 14h.01"/><path d="M12 18h.01"/><path d="M8 18h.01"/>',
   wand:'<path d="m12 3-1.9 5.8a2 2 0 0 1-1.3 1.3L3 12l5.8 1.9a2 2 0 0 1 1.3 1.3L12 21l1.9-5.8a2 2 0 0 1 1.3-1.3L21 12l-5.8-1.9a2 2 0 0 1-1.3-1.3L12 3Z"/>',
   chevR:'<path d="m9 18 6-6-6-6"/>',
-  checkSm:'<path d="M20 6 9 17l-5-5"/>'
+  checkSm:'<path d="M20 6 9 17l-5-5"/>',
+  cap:'<path d="M21.42 10.922a1 1 0 0 0-.019-1.838L12.83 5.18a2 2 0 0 0-1.66 0L2.6 9.08a1 1 0 0 0 0 1.832l8.57 3.908a2 2 0 0 0 1.66 0z"/><path d="M22 10v6"/><path d="M6 12.5V16a6 3 0 0 0 12 0v-3.5"/>'
 };
 function icon(name, cls){
   return '<svg class="'+(cls||'')+'" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+(ICONS[name]||'')+'</svg>';
@@ -664,7 +717,7 @@ function dailyBlocksHTML(blocks){
 }
 
 /* ---------- views ---------- */
-var views = ['home','chapter','section','search','quick','tools','tool'];
+var views = ['home','chapter','section','search','quick','tools','tool','training','lesson','signin'];
 function show(name){
   views.forEach(function(v){ document.getElementById('view-'+v).classList.toggle('active', v===name); });
   window.scrollTo(0,0);
@@ -679,10 +732,19 @@ function renderTiles(){
       + '<span class="meta"><span class="ic">'+icon(ch.icon)+'</span><span class="count">'+ch.sections.length+' section'+(ch.sections.length===1?'':'s')+'</span></span></span>'
       + icon('chevR') + '</button>';
   });
+  h += '<button class="tile" type="button" data-training="1">'
+    + '<span class="num">'+icon('cap')+'</span>'
+    + '<span class="body"><span class="tt">Training</span>'
+    + '<span class="tb" style="display:block">Yearly trainings — watch the video, read the explanation, answer the questions and submit: sexual harassment, phishing, unconscious bias, harassment prevention and cultural competency.</span>'
+    + '<span class="meta"><span class="ic">'+icon('cap')+'</span><span class="count">7 trainings</span></span></span>'
+    + icon('chevR') + '</button>';
   var el = document.getElementById('tiles');
   el.innerHTML = h;
   Array.prototype.forEach.call(el.querySelectorAll('[data-chapter]'), function(btn){
     btn.addEventListener('click', function(){ location.hash = '#/c/'+btn.getAttribute('data-chapter'); });
+  });
+  Array.prototype.forEach.call(el.querySelectorAll('[data-training]'), function(btn){
+    btn.addEventListener('click', function(){ location.hash = '#/training'; });
   });
 }
 function renderChapter(n){
@@ -930,6 +992,12 @@ function route(){
     renderTools();
   } else if(parts[0] === 'tool' && parts[1]){
     openTool(parts[1]);
+  } else if(parts[0] === 'training' && parts[1]){
+    renderLesson(parts[1]);
+  } else if(parts[0] === 'training'){
+    renderTraining();
+  } else if(parts[0] === 'signin'){
+    renderSignIn();
   } else if(parts[0] === 'search' && parts[1]){
     runSearch(decodeURIComponent(parts.slice(1).join('/')));
   } else {
@@ -2355,6 +2423,436 @@ var TOOL_RENDER = {
   intake: function(){ resetIntake(); renderIntakeTool(); },
   area: renderAreaTool
 };
+
+/* ================= TRAINING ================= */
+/* Yearly trainings: video + written explanation + questions to answer and
+   submit. Reading stays open with no login. Submitting uses the same
+   name + PIN sign-in and the same Supabase progress store as the
+   Technician Field Guide app. The correct option for each question is
+   held in `correct` (an index into `options`) and is never rendered. */
+var TRAININGS = [
+  {
+    id: 'sexual-harassment-non-supervisors',
+    title: 'Sexual Harassment for Non-Supervisors',
+    due: 'January 15',
+    watch: 'https://www.youtube.com/watch?v=A9gudpiQ40M',
+    embed: 'https://www.youtube.com/embed/A9gudpiQ40M',
+    intro: ["New York State law requires every employee to complete sexual harassment prevention training every year. Sexual harassment is a form of employment discrimination. It includes unwelcome sexual advances, requests for sexual favors, and other verbal, physical, or visual conduct of a sexual nature. There are two main kinds: quid pro quo — where a job benefit (a raise, a better schedule, keeping your job) is tied to submitting to sexual conduct — and a hostile work environment — where unwelcome conduct is severe or frequent enough to interfere with someone's work. Harassment can come from a supervisor, a coworker, or a third party such as a customer or vendor, and it can happen at work, at work events, or by text, email, or social media. Intent does not matter — what matters is that the conduct was unwelcome. Anyone who experiences or witnesses harassment should report it to a supervisor, a manager, or the office right away. Retaliation against anyone who reports harassment or takes part in an investigation is illegal and is itself a violation. Reports are investigated promptly, and anyone who engages in harassment or retaliation is subject to discipline."],
+    questions: [
+      { q: 'Sexual harassment is a form of:', options: ['Workplace fun', 'Employment discrimination', 'A personality conflict', 'Only a problem if it happens twice'], correct: 1 },
+      { q: 'True or False: Conduct only counts as harassment if the person meant to be offensive.', options: ['True', 'False'], correct: 1 },
+      { q: 'A supervisor offers an employee a better schedule in exchange for a date. This is an example of:', options: ['Quid pro quo harassment', 'A hostile work environment', 'Not harassment', 'Mentoring'], correct: 0 },
+      { q: 'Who can commit sexual harassment?', options: ['Only supervisors', 'Only coworkers', 'Supervisors, coworkers, and third parties like customers or vendors', 'Only people outside the company'], correct: 2 },
+      { q: 'If you witness harassment, you should:', options: ['Wait to see if it happens again', 'Report it to a supervisor, manager, or the office', 'Post about it on social media', 'Tell only the person it happened to'], correct: 1 },
+      { q: 'True or False: An employee who reports harassment in good faith is protected from retaliation.', options: ['True', 'False'], correct: 0 }
+    ]
+  },
+  {
+    id: 'sexual-harassment-supervisors',
+    title: 'Sexual Harassment for Supervisors',
+    due: 'January 15',
+    watch: 'https://www.youtube.com/watch?v=hveVh7akmNg&list=PLlHG0vo5P7_llsF8nzB5AXsbtrQJn0UTr',
+    embed: 'https://www.youtube.com/embed/hveVh7akmNg',
+    intro: ["Supervisors and managers are held to a higher standard. In New York, a supervisor must report any harassment they receive a complaint about, observe, or become aware of — even if no one is objecting and even if the supervisor only suspects it. Do not wait for a formal complaint and do not try to investigate or settle it yourself: report it promptly to the person or office designated in the company policy so an investigation can begin right away. Supervisors can be disciplined for engaging in harassing behavior themselves, for failing to report suspected harassment, for allowing it to continue after learning about it, and for retaliating against anyone who reports it. Supervisors also set the tone: model appropriate behavior, take every concern seriously, thank the employee for coming forward, and never promise secrecy you cannot keep — explain that the report must be passed along so it can be addressed. Keep what you learn confidential and share it only with those handling the matter."],
+    questions: [
+      { q: 'A supervisor observes behavior that may be harassment, but no employee has complained. The supervisor must:', options: ['Wait for a complaint', 'Report it anyway', 'Warn the employee informally and drop it', 'Ignore it if it seems minor'], correct: 1 },
+      { q: 'True or False: A supervisor should investigate a harassment complaint themselves before reporting it.', options: ['True', 'False'], correct: 1 },
+      { q: 'A supervisor can be disciplined for:', options: ['Failing to report suspected harassment', 'Allowing harassment to continue after learning of it', 'Retaliating against someone who reported it', 'All of the above'], correct: 3 },
+      { q: 'An employee reports harassment and asks the supervisor to keep it secret. The supervisor should:', options: ['Promise complete secrecy', 'Explain the report must be passed along so it can be addressed', 'Refuse to listen', 'Tell the accused employee first'], correct: 1 },
+      { q: 'True or False: Supervisors are expected to model appropriate behavior and take every concern seriously.', options: ['True', 'False'], correct: 0 },
+      { q: "After receiving a report, the supervisor's next step is to:", options: ['Confront the accused', 'Report it promptly to the designated person/office', 'Wait a week to see if it resolves', 'Move the complaining employee to another shift'], correct: 1 }
+    ]
+  },
+  {
+    id: 'phishing',
+    title: 'Phishing',
+    due: null,
+    watch: 'https://www.youtube.com/watch?v=nbYSQdxmThY',
+    embed: 'https://www.youtube.com/embed/nbYSQdxmThY',
+    intro: ["Phishing is a fake email, text, or call designed to pressure you into acting before you think — clicking a link, opening an attachment, sharing a password or code, or paying or changing bank details. The message creates urgency, fear, or excitement (“your account will be locked,” “urgent payment needed”). Before you act, check two things: the real sender address (not just the display name — look for misspellings and wrong domains) and where a link really goes (hover on a computer, or press and hold on a phone). Never call a phone number given in a suspicious message. If a message asks you to pay, change bank details, or share a code, confirm the request through a separate channel you already know — call the person or company at a number you trust. Multi-factor authentication helps protect accounts even if a password is stolen. If you receive a phishing message, report it and delete it. If you already clicked or entered information, act fast: change the password, and tell the office right away."],
+    questions: [
+      { q: 'Phishing messages usually pressure you to:', options: ['Act before you think', 'Read carefully', 'Call the office', 'Save the message'], correct: 0 },
+      { q: 'The best way to check who really sent an email is to:', options: ['Read the display name', 'Read the actual email address', 'Look at the subject line', 'Check the time it was sent'], correct: 1 },
+      { q: 'A link in a message should be checked by:', options: ['Clicking it quickly', 'Hovering (or pressing and holding) to see where it really goes', 'Forwarding it to a coworker', 'Copying it into a document'], correct: 1 },
+      { q: 'An email says your account will be locked unless you call the number in the email right away. You should:', options: ['Call the number immediately', 'Not call that number — contact the company through a number you already trust', "Reply asking if it's real", 'Enter your password to check'], correct: 1 },
+      { q: 'True or False: If you already clicked a phishing link and entered your password, you should change the password right away and tell the office.', options: ['True', 'False'], correct: 0 },
+      { q: "A message asks you to change a vendor's bank details. Before acting, you should:", options: ['Make the change', 'Confirm through a separate, known channel', 'Ask the sender to resend it', 'Wait until the next day'], correct: 1 }
+    ]
+  },
+  {
+    id: 'unconscious-bias',
+    title: 'Unconscious Bias in the Workplace',
+    due: null,
+    watch: 'https://www.youtube.com/watch?v=HnFADhL79uM',
+    embed: 'https://www.youtube.com/embed/HnFADhL79uM',
+    intro: ["Unconscious (or implicit) bias is an automatic assumption or stereotype our brains make about people without us realizing it. Everyone has these biases — having them does not make someone a bad person, but acting on them without noticing can lead to unfair decisions in hiring, scheduling, promotions, and day-to-day teamwork. Common types include affinity bias (favoring people who are similar to us), confirmation bias (looking for information that confirms what we already think), the halo effect (letting one good trait color our whole view of a person), and the horns effect (letting one bad trait do the same). The way to reduce bias is to slow down and use structure: judge people on their qualifications, experience, and behavior; use the same questions and criteria for everyone; check first impressions against facts; and invite more than one perspective before deciding."],
+    questions: [
+      { q: 'Unconscious bias is:', options: ['Something only some people have', 'An automatic assumption everyone can make without realizing it', 'Always intentional', 'Against the law by itself'], correct: 1 },
+      { q: 'Favoring a job candidate because they remind you of yourself is an example of:', options: ['Confirmation bias', 'Affinity bias', 'The halo effect', 'The horns effect'], correct: 1 },
+      { q: 'True or False: Letting one mistake make you judge everything else about a coworker negatively is the halo effect.', options: ['True', 'False'], correct: 1 },
+      { q: 'Which of these best reduces bias in hiring?', options: ['Going with your gut', 'Using the same structured questions and criteria for every candidate', 'Hiring quickly', "Asking one person's opinion"], correct: 1 },
+      { q: 'When you notice a strong first impression of someone, the best step is to:', options: ['Trust it completely', 'Slow down and check it against facts about their work', 'Share it with the team', 'Avoid the person'], correct: 1 },
+      { q: 'True or False: Having an unconscious bias makes someone a bad person.', options: ['True', 'False'], correct: 1 }
+    ]
+  },
+  {
+    id: 'harassment-prevention-supervisors',
+    title: 'Harassment Prevention for Supervisors',
+    due: null,
+    watch: 'https://www.youtube.com/watch?v=hveVh7akmNg&list=PLlHG0vo5P7_llsF8nzB5AXsbtrQJn0UTr',
+    embed: 'https://www.youtube.com/embed/hveVh7akmNg',
+    note: "New York State's model training covers supervisor responsibilities — there is no separate State supervisor video.",
+    intro: ["Harassment prevention is broader than sexual harassment: New York and federal law prohibit harassment based on any protected characteristic — including age, race, gender, sexual orientation, gender identity, disability, religion, and national origin. As a supervisor, you are the company's first line of prevention. Set the standard with your own conduct, and step in early when you see or hear behavior that could be harassment — jokes, slurs, comments, or exclusion aimed at a protected characteristic — even if nobody has complained. Any complaint, observation, or suspicion of harassment must be reported promptly to the designated person or office; supervisors do not investigate on their own. Never retaliate, and watch for retaliation by others, against anyone who raises a concern. Supervisors who engage in harassment, fail to report it, or allow it to continue face discipline. A respectful workplace is built by what supervisors consistently allow — and what they consistently stop."],
+    questions: [
+      { q: 'Harassment law covers conduct based on:', options: ['Sex only', 'Any protected characteristic, including race, age, disability, religion, and more', 'Only things said in person', 'Only conduct by supervisors'], correct: 1 },
+      { q: "You overhear a repeated joke targeting a coworker's national origin. No one has complained. You should:", options: ['Ignore it — no complaint, no problem', 'Address it and report it', 'Join in if everyone is laughing', 'Wait until the yearly training'], correct: 1 },
+      { q: 'True or False: A supervisor who learns of possible harassment should look into it themselves and only report it if it turns out to be true.', options: ['True', 'False'], correct: 1 },
+      { q: 'Retaliation against an employee who raised a concern:', options: ["Is the employee's problem", 'Is prohibited, and supervisors must watch for it', 'Is allowed if the concern was unfounded', 'Only counts if the employee is fired'], correct: 1 },
+      { q: "A supervisor's most important prevention tool is:", options: ['The annual training video', 'Their own consistent conduct — modeling respect and stopping problems early', 'Avoiding difficult conversations', 'Letting HR handle everything'], correct: 1 },
+      { q: 'True or False: A supervisor can be disciplined for allowing known harassment to continue.', options: ['True', 'False'], correct: 0 }
+    ]
+  },
+  {
+    id: 'harassment-prevention-non-supervisors',
+    title: 'Harassment Prevention for Non-Supervisors',
+    due: null,
+    watch: 'https://www.youtube.com/watch?v=haKD4Y8B8DY',
+    embed: 'https://www.youtube.com/embed/haKD4Y8B8DY',
+    intro: ["Everyone has the right to a workplace free of harassment and discrimination, and everyone has a part in keeping it that way. Harassment is unwelcome conduct based on a protected characteristic — such as sex, race, age, religion, disability, sexual orientation, or gender identity — that creates an intimidating, hostile, or offensive work environment. It includes sexual harassment, bullying, slurs, offensive jokes, and exclusion. Discrimination means treating someone unfavorably because of a protected characteristic. If it happens to you, you can say “stop” if you feel safe doing so, keep a record of what happened (dates, times, who was present), and report it to a supervisor, a manager, or the office. If you witness it, you can support the person affected and report what you saw. Retaliation against anyone who reports misconduct or takes part in an investigation is prohibited. You do not have to decide whether something “counts” as harassment before reporting it — reporting is how concerns get reviewed."],
+    questions: [
+      { q: 'Harassment can be based on:', options: ['Sex only', 'Any protected characteristic, including race, age, religion, and disability', "Only a supervisor's actions", 'Only physical contact'], correct: 1 },
+      { q: 'True or False: A single offensive joke can never be part of harassment.', options: ['True', 'False'], correct: 1 },
+      { q: 'If harassment happens to you, a good first record to keep is:', options: ['Nothing — just report it verbally', 'Dates, times, what happened, and who was present', 'A post on social media', 'A note to the person who did it'], correct: 1 },
+      { q: 'If you witness harassment of a coworker, you should:', options: ['Stay out of it completely', 'Support the coworker and report what you saw', 'Confront the person in front of customers', 'Wait for the coworker to report it first'], correct: 1 },
+      { q: 'True or False: You should only report something if you are sure it legally counts as harassment.', options: ['True', 'False'], correct: 1 },
+      { q: 'Retaliation against someone who reported misconduct is:', options: ['Allowed if the report was wrong', 'Prohibited', 'Up to the supervisor', 'Only a problem if it involves pay'], correct: 1 }
+    ]
+  },
+  {
+    id: 'cultural-competency',
+    title: 'Cultural Competency',
+    due: null,
+    watch: 'https://www.youtube.com/watch?v=tdFh6dvohGI',
+    embed: 'https://www.youtube.com/embed/tdFh6dvohGI',
+    intro: ["Cultural competency means working respectfully and effectively with people whose backgrounds, cultures, and communication styles differ from our own — coworkers and customers alike. Cultures can differ in communication style (direct or indirect), attitudes toward time and deadlines, teamwork, and how conflict is handled. None of these differences make one way right and another wrong; problems come from assuming our own way is the only way. Building cultural competency starts with self-awareness — noticing our own assumptions and biases — and grows through active listening, asking respectful questions instead of assuming, and adapting how we communicate. When a misunderstanding happens, approach it with curiosity: check what the other person meant before reacting. Leaders support this by modeling respect and treating cultural learning as ongoing, not a one-time event."],
+    questions: [
+      { q: 'Cultural competency is:', options: ["Knowing every culture's rules", 'Working respectfully and effectively with people from different backgrounds', 'Avoiding people who are different', 'Treating everyone exactly the same regardless of the situation'], correct: 1 },
+      { q: "True or False: Differences in communication style or attitudes toward time mean one culture's way is wrong.", options: ['True', 'False'], correct: 1 },
+      { q: "When you don't understand a coworker's or customer's way of communicating, the best first step is to:", options: ['Assume the worst', 'Ask a respectful question and listen', 'Correct them to your way', 'Avoid working with them'], correct: 1 },
+      { q: 'Active listening helps cultural competency because it:', options: ['Ends conversations faster', 'Helps you understand what the other person actually means', 'Proves you are right', 'Replaces training'], correct: 1 },
+      { q: 'A misunderstanding with a customer from a different background is best handled by:', options: ['Checking what they meant before reacting', 'Insisting on your usual process without explanation', 'Transferring them to someone else immediately', 'Raising your voice so they understand'], correct: 0 },
+      { q: 'True or False: Cultural competency is a one-time training, not an ongoing practice.', options: ['True', 'False'], correct: 1 }
+    ]
+  }
+];
+
+/* ---------- training: sign-in & submissions (Field Guide model) ---------- */
+var TR_SB_URL = 'https://nbhkndetjaytevyzqsuh.supabase.co';
+var TR_SB_KEY = 'sb_publishable_sT4OYqX5_H-GMiWWoDbpzQ_kSGEk8OD';
+var TR_OFFICE_FALLBACK_NAMES = ['Courtney Perrin', 'Gabriela Dos Santos', 'Julie Kasday', 'Laura Cavallaro', 'Michelle Horton', 'Patricia Kasday'];
+function trStore(key, value){ try{ if(value === null) localStorage.removeItem(key); else localStorage.setItem(key, JSON.stringify(value)); }catch(e){} }
+function trRead(key){ try{ var v = localStorage.getItem(key); return v ? JSON.parse(v) : null; }catch(e){ return null; } }
+var trSession = trRead('qpos_training_session');
+if(trSession && (!trSession.name || !trSession.token)) trSession = null;
+var trMyEvents = null, trLoadingProgress = false, trFlushing = false;
+var trNamesCache = null, trSignName = null, trSignMode = 'enter';
+var trReturn = '#/training';
+var currentLessonId = null, trAnswers = {}, trSubmittedHere = false;
+
+function trRpc(fn, args){
+  return fetch(TR_SB_URL + '/rest/v1/rpc/' + fn, {
+    method: 'POST',
+    headers: { apikey: TR_SB_KEY, Authorization: 'Bearer ' + TR_SB_KEY, 'Content-Type': 'application/json' },
+    body: JSON.stringify(args || {})
+  }).then(function(res){
+    if(!res.ok) throw new Error(fn + ' failed (' + res.status + ')');
+    return res.json();
+  });
+}
+function trainingById(id){ for(var i = 0; i < TRAININGS.length; i++) if(TRAININGS[i].id === id) return TRAININGS[i]; return null; }
+function trDetail(detail){ var det = detail; if(typeof det === 'string'){ try{ det = JSON.parse(det); }catch(e){ det = null; } } return det || {}; }
+function trFormatDate(iso){ var d = new Date(iso); if(isNaN(d.getTime())) return ''; return d.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' }); }
+function trDoneMap(){
+  var map = {};
+  (trMyEvents || []).forEach(function(r){ if(r.kind === 'quiz' && trainingById(r.item_key)) map[r.item_key] = r; });
+  return map;
+}
+function trDoneNoteHTML(row){
+  if(!row) return '';
+  var score = trDetail(row.detail).score;
+  return '<div class="done-note">' + icon('checkSm') + '<span>You submitted this training'
+    + (row.created_at ? ' on ' + esc(trFormatDate(row.created_at)) : '')
+    + (score ? ' — score ' + esc(score) : '')
+    + '. You can take it again below if you need to.</span></div>';
+}
+
+function trSendProgress(ev, cb){
+  if(!trSession){ if(cb) cb(false); return; }
+  trRpc('record_progress', { p_token: trSession.token, p_kind: ev.kind, p_item_key: ev.item_key, p_item_label: ev.item_label, p_detail: ev.detail }).then(function(ok){
+    if(ok === true){ if(cb) cb(true); }
+    else { trEnqueue(ev); if(cb) cb(false); }
+  }, function(){ trEnqueue(ev); if(cb) cb(false); });
+}
+function trEnqueue(ev){ var q = trRead('qpos_training_queue') || []; q.push(ev); trStore('qpos_training_queue', q); }
+function trFlushQueue(){
+  if(!trSession || trFlushing) return;
+  var q = trRead('qpos_training_queue') || [];
+  if(!q.length) return;
+  trFlushing = true;
+  (function next(i){
+    if(i >= q.length){ trStore('qpos_training_queue', []); trFlushing = false; trLoadProgress(); return; }
+    trRpc('record_progress', { p_token: trSession.token, p_kind: q[i].kind, p_item_key: q[i].item_key, p_item_label: q[i].item_label, p_detail: q[i].detail }).then(function(ok){
+      if(ok === true) next(i + 1);
+      else { trStore('qpos_training_queue', q.slice(i)); trFlushing = false; }
+    }, function(){ trStore('qpos_training_queue', q.slice(i)); trFlushing = false; });
+  })(0);
+}
+function trLoadProgress(){
+  if(!trSession || trLoadingProgress) return;
+  trLoadingProgress = true;
+  trRpc('my_progress', { p_token: trSession.token }).then(function(rows){
+    trLoadingProgress = false;
+    trMyEvents = Array.isArray(rows) ? rows : [];
+    var active = document.querySelector('.view.active');
+    if(active && active.id === 'view-training') renderTraining();
+    if(active && active.id === 'view-lesson' && !trSubmittedHere){
+      var dn = document.getElementById('lesson-done-note');
+      if(dn) dn.innerHTML = trDoneNoteHTML(trDoneMap()[currentLessonId]);
+    }
+    if(active && active.id === 'view-signin') renderSignIn();
+  }, function(){ trLoadingProgress = false; });
+}
+function trSignOut(){
+  trSession = null; trMyEvents = null;
+  trStore('qpos_training_session', null);
+  var active = document.querySelector('.view.active');
+  if(active && active.id === 'view-signin') renderSignIn(); else renderTraining();
+}
+
+/* ---------- training list ---------- */
+function renderTraining(){
+  var acct = document.getElementById('train-account');
+  var done = trDoneMap();
+  if(trSession){
+    var doneCount = Object.keys(done).length;
+    acct.innerHTML = '<div class="acct-bar"><div class="acct-t"><b>Signed in as ' + esc(trSession.name) + '</b>'
+      + '<span>' + (trMyEvents ? doneCount + ' of ' + TRAININGS.length + ' trainings submitted' : 'Loading your completions&hellip;') + '</span></div>'
+      + '<button class="reset-btn" type="button" id="train-signout">Sign out</button></div>';
+    document.getElementById('train-signout').addEventListener('click', trSignOut);
+    if(!trMyEvents) trLoadProgress();
+  } else {
+    acct.innerHTML = '<div class="acct-bar"><div class="acct-t"><b>Sign in to submit your answers</b>'
+      + '<span>Reading is open to everyone. Submitting uses your name and PIN, same as the Field Guide.</span></div>'
+      + '<button class="big-btn acct-btn" type="button" id="train-signin">Sign in</button></div>';
+    document.getElementById('train-signin').addEventListener('click', function(){ trReturn = '#/training'; location.hash = '#/signin'; });
+  }
+  var h = '';
+  TRAININGS.forEach(function(t, i){
+    var d = done[t.id];
+    var sub = '';
+    if(t.due) sub += '<span class="row-sub">Due every ' + esc(t.due) + '</span>';
+    if(d){
+      var sc = trDetail(d.detail).score;
+      sub += '<span class="row-sub done-sub">' + icon('checkSm') + ' Submitted' + (sc ? ' &bull; ' + esc(sc) : '') + (d.created_at ? ' &bull; ' + esc(trFormatDate(d.created_at)) : '') + '</span>';
+    }
+    h += '<button class="sec-row" type="button" data-lesson="' + t.id + '"><span class="sn">' + (i + 1) + '</span>'
+      + '<span class="st">' + esc(t.title) + sub + '</span>' + icon('chevR') + '</button>';
+  });
+  var el = document.getElementById('train-list');
+  el.innerHTML = h;
+  Array.prototype.forEach.call(el.querySelectorAll('[data-lesson]'), function(btn){
+    btn.addEventListener('click', function(){ location.hash = '#/training/' + btn.getAttribute('data-lesson'); });
+  });
+  show('training');
+}
+
+/* ---------- sign in (name, then PIN) ---------- */
+function renderSignIn(){
+  var body = document.getElementById('signin-body');
+  var sub = document.getElementById('signin-sub');
+  if(trSession){
+    var doneCount = Object.keys(trDoneMap()).length;
+    sub.textContent = 'Your training submissions are recorded under your name.';
+    body.innerHTML = '<div class="qcard"><h3>Signed in as ' + esc(trSession.name) + '</h3>'
+      + '<p class="qsub">' + (trMyEvents ? doneCount + ' of ' + TRAININGS.length + ' trainings submitted.' : 'Loading your completions&hellip;') + '</p>'
+      + '<div class="wiz-nav"><button class="big-btn" type="button" id="si-continue">Continue</button>'
+      + '<button class="big-btn ghost" type="button" id="si-out">Sign out</button></div></div>';
+    document.getElementById('si-continue').addEventListener('click', function(){ location.hash = trReturn; });
+    document.getElementById('si-out').addEventListener('click', trSignOut);
+    if(!trMyEvents) trLoadProgress();
+    show('signin');
+    return;
+  }
+  if(!trSignName){
+    sub.textContent = 'Step 1 of 2 — pick your name. First time? You will create your PIN in the next step.';
+    var names = trNamesCache || TR_OFFICE_FALLBACK_NAMES;
+    var h = '<div class="sec-list">';
+    names.forEach(function(name){
+      h += '<button class="sec-row" type="button" data-signname="' + esc(name) + '"><span class="st">' + esc(name) + '</span>' + icon('chevR') + '</button>';
+    });
+    h += '</div>';
+    body.innerHTML = h;
+    Array.prototype.forEach.call(body.querySelectorAll('[data-signname]'), function(btn){
+      btn.addEventListener('click', function(){ trSignName = btn.getAttribute('data-signname'); trSignMode = 'enter'; renderSignIn(); });
+    });
+    if(!trNamesCache){
+      trRpc('list_office_names', {}).then(function(rows){
+        if(Array.isArray(rows) && rows.length){
+          var mapped = rows.map(function(r){ return typeof r === 'string' ? r : (r.name || r.full_name || ''); }).filter(Boolean);
+          if(mapped.length){
+            trNamesCache = mapped;
+            var active = document.querySelector('.view.active');
+            if(active && active.id === 'view-signin' && !trSession && !trSignName) renderSignIn();
+          }
+        }
+      }, function(){});
+    }
+    show('signin');
+    return;
+  }
+  var create = trSignMode === 'create';
+  sub.textContent = 'Step 2 of 2 — ' + trSignName;
+  body.innerHTML = '<button class="crumb" type="button" id="si-diff">' + icon('chevR').replace('m9 18 6-6-6-6', 'm15 18-6-6 6-6') + 'Pick a different name</button>'
+    + '<div class="qcard"><h3>' + (create ? 'Create your PIN' : 'Enter your PIN') + '</h3>'
+    + '<p class="qsub">' + (create ? 'Choose a 4-digit PIN — you will use it every time you submit training.' : 'Enter the 4-digit PIN you created when you first signed in.') + '</p>'
+    + '<label class="fld"><span>' + (create ? 'Choose a 4-digit PIN' : 'Your 4-digit PIN') + '</span>'
+    + '<input id="si-pin" type="password" inputmode="numeric" autocomplete="off" maxlength="4" /></label>'
+    + (create ? '<label class="fld"><span>Enter it again to confirm</span><input id="si-pin2" type="password" inputmode="numeric" autocomplete="off" maxlength="4" /></label>' : '')
+    + '<p class="si-err" id="si-err" role="alert"></p>'
+    + '<button class="big-btn" type="button" id="si-go">' + (create ? 'Create PIN &amp; sign in' : 'Sign in') + '</button>'
+    + '<button class="si-toggle" type="button" id="si-toggle">' + (create ? 'Already have a PIN? Sign in instead' : 'First time signing in? Create your PIN') + '</button></div>';
+  document.getElementById('si-diff').addEventListener('click', function(){ trSignName = null; renderSignIn(); });
+  document.getElementById('si-toggle').addEventListener('click', function(){ trSignMode = create ? 'enter' : 'create'; renderSignIn(); });
+  document.getElementById('si-go').addEventListener('click', function(){ trSubmitPin(this); });
+  var pinEl = document.getElementById('si-pin');
+  pinEl.addEventListener('keydown', function(e){ if(e.key === 'Enter'){ e.preventDefault(); trSubmitPin(document.getElementById('si-go')); } });
+  pinEl.focus();
+  show('signin');
+}
+function trSubmitPin(btn){
+  var err = document.getElementById('si-err');
+  var value = document.getElementById('si-pin').value.replace(/\D/g, '');
+  if(value.length !== 4){ err.textContent = 'Enter a 4-digit PIN.'; return; }
+  if(trSignMode === 'create'){
+    var p2 = document.getElementById('si-pin2');
+    if(!p2 || p2.value.replace(/\D/g, '') !== value){ err.textContent = 'The two PINs don\u2019t match — try again.'; return; }
+  }
+  btn.disabled = true; btn.textContent = 'Signing in\u2026';
+  trRpc('claim_or_verify_pin', { p_name: trSignName, p_pin: value }).then(function(result){
+    var token = null;
+    if(typeof result === 'string') token = result;
+    else if(Array.isArray(result) && result.length) token = typeof result[0] === 'string' ? result[0] : (result[0].claim_or_verify_pin || result[0].token || null);
+    else if(result && typeof result === 'object') token = result.claim_or_verify_pin || result.token || null;
+    if(!token){
+      err.textContent = 'That PIN didn\u2019t match. If this is your first sign-in, use \u201CCreate your PIN\u201D below instead.';
+      btn.disabled = false; btn.textContent = trSignMode === 'create' ? 'Create PIN & sign in' : 'Sign in';
+      return;
+    }
+    trSession = { name: trSignName, token: token };
+    trStore('qpos_training_session', trSession);
+    trSignName = null; trMyEvents = null;
+    trFlushQueue();
+    trLoadProgress();
+    location.hash = trReturn;
+  }, function(){
+    err.textContent = 'Couldn\u2019t reach the server — check your connection and try again.';
+    btn.disabled = false; btn.textContent = trSignMode === 'create' ? 'Create PIN & sign in' : 'Sign in';
+  });
+}
+
+/* ---------- one training ---------- */
+function renderLesson(id){
+  var t = trainingById(id);
+  if(!t){ location.hash = '#/training'; return; }
+  currentLessonId = id; trAnswers = {}; trSubmittedHere = false;
+  var h = '<article class="reader">'
+    + '<div class="chap-line">Training</div>'
+    + '<h1>' + esc(t.title) + '</h1>'
+    + (t.due ? '<p class="due-line">Due every ' + esc(t.due) + '</p>' : '')
+    + '<div class="vid-wrap"><iframe src="' + t.embed + '" title="' + esc(t.title) + ' — training video" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div>'
+    + '<p class="vid-line"><a href="' + t.watch + '" target="_blank" rel="noopener">Watch the video on YouTube</a></p>'
+    + (t.note ? '<div class="warn-box" style="margin:0 0 14px">' + esc(t.note) + '</div>' : '')
+    + '<h3>About this training</h3>'
+    + t.intro.map(function(p){ return '<p>' + esc(p) + '</p>'; }).join('')
+    + '<h3>Questions</h3>'
+    + '<p>Answer all ' + t.questions.length + ' questions, then submit. Your score is shown after you submit.</p>'
+    + '<div id="quiz-form">'
+    + t.questions.map(function(q, qi){
+        return '<div class="quiz-q" data-q="' + qi + '"><p class="qq-t">' + (qi + 1) + '. ' + esc(q.q) + '</p>'
+          + q.options.map(function(o, oi){ return '<button class="opt-btn quiz-opt" type="button" data-q="' + qi + '" data-o="' + oi + '"><b>' + esc(o) + '</b></button>'; }).join('')
+          + '</div>';
+      }).join('')
+    + '</div>'
+    + '<div id="lesson-done-note">' + trDoneNoteHTML(trDoneMap()[id]) + '</div>'
+    + '<div id="lesson-submit"></div>'
+    + '</article>';
+  document.getElementById('lesson-body').innerHTML = h;
+  Array.prototype.forEach.call(document.querySelectorAll('#quiz-form .quiz-opt'), function(btn){
+    btn.addEventListener('click', function(){
+      var qi = btn.getAttribute('data-q');
+      trAnswers[qi] = parseInt(btn.getAttribute('data-o'), 10);
+      Array.prototype.forEach.call(document.querySelectorAll('#quiz-form .quiz-opt[data-q="' + qi + '"]'), function(b){ b.classList.toggle('sel', b === btn); });
+    });
+  });
+  renderLessonSubmit();
+  if(trSession && !trMyEvents) trLoadProgress();
+  show('lesson');
+}
+function renderLessonSubmit(){
+  var zone = document.getElementById('lesson-submit');
+  if(!zone || trSubmittedHere) return;
+  if(!trSession){
+    zone.innerHTML = '<div class="submit-zone"><p><b>Sign in to submit your answers.</b> Your answers are recorded under your name, with your score.</p>'
+      + '<button class="big-btn" type="button" id="ls-signin">Sign in with name &amp; PIN</button></div>';
+    document.getElementById('ls-signin').addEventListener('click', function(){ trReturn = '#/training/' + currentLessonId; location.hash = '#/signin'; });
+  } else {
+    zone.innerHTML = '<div class="submit-zone"><p>Signed in as <b>' + esc(trSession.name) + '</b></p>'
+      + '<p class="si-err" id="ls-err" role="alert"></p>'
+      + '<button class="big-btn" type="button" id="ls-submit">Submit my answers</button></div>';
+    document.getElementById('ls-submit').addEventListener('click', trSubmitLesson);
+  }
+}
+function trSubmitLesson(){
+  var t = trainingById(currentLessonId);
+  if(!t || !trSession) return;
+  var err = document.getElementById('ls-err');
+  var unanswered = [];
+  t.questions.forEach(function(q, qi){ if(trAnswers[qi] === undefined) unanswered.push(qi); });
+  if(unanswered.length){
+    err.textContent = 'Answer every question before submitting — ' + unanswered.length + ' left (question ' + (unanswered[0] + 1) + ' is next).';
+    var el = document.querySelector('.quiz-q[data-q="' + unanswered[0] + '"]');
+    if(el) el.scrollIntoView({ block: 'center', behavior: 'smooth' });
+    return;
+  }
+  var score = 0;
+  var answers = t.questions.map(function(q, qi){ if(trAnswers[qi] === q.correct) score++; return q.options[trAnswers[qi]]; });
+  var detail = { score: score + '/' + t.questions.length, answers: answers };
+  var ev = { kind: 'quiz', item_key: t.id, item_label: t.title, detail: detail };
+  if(trMyEvents) trMyEvents.push({ kind: 'quiz', item_key: t.id, item_label: t.title, detail: detail, created_at: new Date().toISOString(), technician_name: trSession.name });
+  trSubmittedHere = true;
+  var zone = document.getElementById('lesson-submit');
+  zone.innerHTML = '<div class="result-box"><p class="ref-line" style="margin:0 0 4px">Your score</p>'
+    + '<div class="price-big">' + score + ' of ' + t.questions.length + '</div>'
+    + '<p style="margin:8px 0 0" id="ls-status">Recording your submission&hellip;</p>'
+    + '<div class="wiz-nav"><button class="big-btn" type="button" id="ls-back">Back to Training</button>'
+    + '<button class="big-btn ghost" type="button" id="ls-again">Take it again</button></div></div>';
+  document.getElementById('ls-back').addEventListener('click', function(){ location.hash = '#/training'; });
+  document.getElementById('ls-again').addEventListener('click', function(){ renderLesson(currentLessonId); });
+  var dn = document.getElementById('lesson-done-note');
+  if(dn) dn.innerHTML = trDoneNoteHTML({ detail: detail, created_at: new Date().toISOString() });
+  zone.scrollIntoView({ block: 'center' });
+  trSendProgress(ev, function(sent){
+    var st = document.getElementById('ls-status');
+    if(!st) return;
+    st.textContent = sent
+      ? 'Recorded for ' + trSession.name + ' \u2022 ' + trFormatDate(new Date().toISOString()) + '.'
+      : 'Saved on this device — no connection right now. It will send automatically when you are back online.';
+  });
+}
+
+document.getElementById('lesson-crumb').addEventListener('click', function(){ location.hash = '#/training'; });
+document.getElementById('signin-crumb').addEventListener('click', function(){ location.hash = trReturn; });
+if(trSession){ trFlushQueue(); trLoadProgress(); }
 
 renderTiles();
 route();
